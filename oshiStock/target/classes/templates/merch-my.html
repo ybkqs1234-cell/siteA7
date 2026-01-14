@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>マイ周辺 - OshiStock</title>
+    <style>
+        body { font-family: "Meiryo", sans-serif; margin: 30px; }
+        table { border-collapse: collapse; width: 80%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #f0f0f0; }
+        a { text-decoration: none; color: #0066cc; }
+    </style>
+</head>
+<body>
+    <h2>マイ周辺リスト（我的周边列表）</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>周辺名（周边名称）</th>
+            <th>種別（类型）</th>
+            <th>ステータス（状态）</th>
+        </tr>
+        <tr th:each="merch : ${merchList}">
+            <td th:text="${merch.id}"></td>
+            <td th:text="${merch.name}"></td>
+            <td th:text="${merch.type}"></td>
+            <td th:text="${merch.status.desc}"></td>
+        </tr>
+    </table>
+    <div style="margin-top: 20px;">
+        <a href="/">トップページに戻る（返回首页）</a>
+    </div>
+</body>
+</html>

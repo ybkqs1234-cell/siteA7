@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>OshiStock - 推し活周辺管理システム</title>
+    <style>
+        body { font-family: "Meiryo", sans-serif; margin: 30px; }
+        h1 { color: #333; }
+        a { 
+            display: inline-block; 
+            margin: 10px 0; 
+            padding: 10px 20px; 
+            background: #0066cc; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px;
+        }
+        .msg { color: #009900; margin: 20px 0; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>OshiStock 推し活周辺管理システム</h1>
+    <div th:if="${msg}" class="msg" th:text="${msg}"></div>
+    
+    <!-- 核心修复：href仅保留纯路径，去掉中文括号，避免解析失败 -->
+    <a href="/user/login">ユーザーログイン</a>
+    <br>
+    <a href="/user/register">ユーザー登録</a>
+    <br>
+    <a href="/merch/add">周辺を登録</a>
+    <br>
+    <a href="/merch/my">マイ周辺を確認</a>
+</body>
+</html>

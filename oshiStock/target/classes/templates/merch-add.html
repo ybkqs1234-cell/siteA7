@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>周辺登録 - OshiStock</title>
+    <style>
+        body { font-family: "Meiryo", sans-serif; margin: 30px; }
+        .form-group { margin: 15px 0; }
+        label { display: inline-block; width: 120px; }
+        input, select { padding: 8px; width: 300px; }
+        button { padding: 10px 20px; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>周辺登録（添加周边）</h2>
+    <form action="/merch/add" method="post">
+        <div class="form-group">
+            <label>周辺名（周边名称）：</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+            <label>周辺種別（周边类型）：</label>
+            <input type="text" name="type" required>
+        </div>
+        <div class="form-group">
+            <label>ステータス（状态）：</label>
+            <select name="status" required>
+                <option value="1">所有中（持有中）</option>
+                <option value="2">交換可能（可交换）</option>
+                <option value="3">求購中（求购中）</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>品相：</label>
+            <input type="text" name="condition" placeholder="新品/中古など（新品/二手等）" required>
+        </div>
+        <button type="submit">登録する（提交添加）</button>
+    </form>
+</body>
+</html>
